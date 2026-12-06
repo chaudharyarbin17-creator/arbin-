@@ -5,7 +5,7 @@ A full-stack decentralized application (dApp) built on **Ethereum Sepolia** that
 ## Live Deployment & Contract Info
 * **Network:** Ethereum Sepolia Testnet (`Chain ID: 11155111`)
 * **Smart Contract Address:** `0xdb54ADE496851C3CfA1C1C470Fc704414212992d`
-* **Live Frontend URL:** *(Add your Vercel URL here after Step 4C)*
+* **Live Frontend URL:** https://arbin-five.vercel.app/
 
 ## 3-Layer System Architecture
 1. **Layer 1 — Frontend (Next.js + Tailwind CSS + TypeScript):** Web interface for wallet connection, local cryptographic file hashing, certificate issuance, and public verification.
