@@ -1,13 +1,20 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import QRCode from "qrcode";
 
 export default function VerifierPanel({
   verifyId, setVerifyId, verifyById, verifyResult, uploadedHash, onVerifyFile,
   shareUrl, downloadProof, revokeCert, account, newIssuer, setNewIssuer, grantIssuer, events, fetchEvents
 }: any) {
   const [copied, setCopied] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState("");
   const hashMatch = verifyResult && uploadedHash ? verifyResult.documentHash.toLowerCase() === uploadedHash.toLowerCase() : null;
-  const qrImg = shareUrl ? "https://qrserver.com" + encodeURIComponent(shareUrl) : "";
+
+  useEffect(() => {
+    if (shareUrl) {
+      QRCode.toDataURL(shareUrl, { width: 96, margin: 1 }).then(setQrDataUrl).catch(() => {});
+    }
+  }, [shareUrl]);
 
   return (
     <div className="space-y-6">
@@ -36,7 +43,7 @@ export default function VerifierPanel({
             </div>
 
             <div className="pt-2 border-t border-slate-700 flex items-center gap-3">
-              {qrImg && <img src={qrImg} alt="QR" className="bg-white p-1 rounded w-20 h-20" />}
+              {qrDataUrl && <img src={qrDataUrl} alt="QR Code" className="bg-white p-1 rounded w-20 h-20" />}
               <div className="space-y-1.5">
                 <button type="button" onClick={() => { navigator.clipboard.writeText(shareUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="block bg-slate-700 px-2.5 py-1 rounded">
                   {copied ? "Copied!" : "Copy Share Link"}
